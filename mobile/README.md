@@ -10,11 +10,20 @@ React Native app built with Expo. It has the same four modules, screens and look
    ```bash
    cd mobile
    npm install
+   npx expo install expo-splash-screen react-native-reanimated react-native-worklets
    npx expo install --fix   # lines the package versions up with the Expo SDK
    npx expo start
    ```
 
 3. Scan the QR code in the terminal with Expo Go (Android) or the Camera app (iPhone). The phone and the computer must be on the same Wi-Fi. If they are not, run `npx expo start --tunnel`.
+
+## Splash and loading screens
+
+- **Native splash** (`app.json`, `expo-splash-screen` plugin): the mascot (`assets/splash-icon.png`) on `#0b0b0b`. Expo Go may show its own splash first; a development or store build shows ours.
+- **Animated splash** (`src/components/AnimatedSplashScreen.js`): takes over from the native splash with the same mascot at the same size, then plays the logo reveal over the app (about 6.5 s in total with the native splash, timed to match the reference video). `App.js` loads the fonts in `try / catch / finally`, so the app always leaves the splash, even if fonts fail.
+- **Loading screen** (`src/components/LoadingScreen.js`): `<LoadingScreen visible={busy} variant="fullscreen" | "overlay" message="..." />`. `message` can be a list that rotates. Used on the Trip tab while ACO plans the route.
+- **Preview:** in development, the home page has a "Preview splash and loader" button (`ScreensDemoPage`).
+- The mascot comes from the SRD slides: `assets/mascot.svg` (source) and `assets/mascot.png` (840 x 1040, used in the app). The web uses the same SVG at `web/src/assets/mascot.svg`.
 
 ## Demo mode
 

@@ -4,7 +4,7 @@
 // The web twin is ItineraryPlannerPage.jsx; both call planRoute() and saveTrip().
 
 import { useEffect, useMemo, useState } from "react";
-import { ActivityIndicator, Pressable, StyleSheet, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { colors, space } from "../styles/theme";
 import { MIN_TRIP_STOPS, START_TIMES } from "../lib/constants";
@@ -18,6 +18,7 @@ import LabelBadge from "../components/LabelBadge";
 import PlaceMap from "../components/PlaceMap";
 import AlgorithmComparisonCard from "../components/AlgorithmComparisonCard";
 import SampleDataBanner from "../components/SampleDataBanner";
+import LoadingScreen, { LOADING_MESSAGES } from "../components/LoadingScreen";
 
 const DAYS = [
   ["mon", "Mon"],
@@ -138,7 +139,8 @@ export default function ItineraryPlannerPage({ navigation }) {
         </View>
         <Button title={route ? "Re-plan with ACO" : "Plan route"} icon="navigation" onPress={plan} disabled={busy || places.length < MIN_TRIP_STOPS} />
         {places.length < MIN_TRIP_STOPS ? <Txt style={styles.hint}>Add at least {MIN_TRIP_STOPS} stops to plan a route.</Txt> : null}
-        {busy ? <ActivityIndicator color={colors.primary} style={{ marginTop: 12 }} /> : null}
+        {/* Branded overlay while Dijkstra + ACO run (hidden if the answer comes back fast). */}
+        <LoadingScreen visible={busy} variant="overlay" message={LOADING_MESSAGES.route} />
         {error ? <Note icon="alert-circle">{error}</Note> : null}
       </Card>
 

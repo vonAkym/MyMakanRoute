@@ -55,6 +55,16 @@ export default function HomePage({ navigation }) {
           Demo version with 55 SAMPLE places. Ratings are invented for testing and are not real reviews.
         </Txt>
       </View>
+      {__DEV__ ? (
+        <Button
+          title="Preview splash and loader"
+          variant="outline"
+          small
+          icon="play-circle"
+          onPress={() => navigation.navigate("ScreensDemo")}
+          style={{ marginTop: space.md }}
+        />
+      ) : null}
     </Screen>
   );
 }

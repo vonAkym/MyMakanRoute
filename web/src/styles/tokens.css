@@ -141,4 +141,6 @@
   --z-nav: 40;
   --z-drawer: 1000;
   --z-skip: 1100;
+  --z-loading: 1150; /* LoadingScreen, above drawers */
+  --z-splash: 1200; /* SplashScreen, above everything */
 }

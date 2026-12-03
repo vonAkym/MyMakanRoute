@@ -1,0 +1,341 @@
+/* Loading screen loop. One cycle = 1800 ms (--mmr-cycle) = three hops of 600 ms (--mmr-hop).
+   Route timeline (percent of the cycle):
+     0-8%    stop 1 pops in        (mascot lands, hop 1)
+     8-30%   road 1 draws
+     33-41%  stop 2 pops in        (hop 2)
+     41-63%  road 2 draws
+     66-74%  stop 3 (destination) pops in (hop 3)
+     74-88%  hold
+     88-100% everything fades, then the loop starts again
+   Only transform and opacity are animated. */
+
+.mmr-loading {
+  --mmr-cycle: 1800ms;
+  --mmr-hop: 600ms;
+  --mmr-fade: 200ms;
+  --mmr-mascot: 88px; /* mascot height */
+  --mmr-hop-height: -16px;
+
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-loading);
+  display: grid;
+  place-items: center;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  animation: mmr-loading-in var(--mmr-fade) var(--ease-out) both;
+}
+
+.mmr-loading[data-state="closing"] {
+  animation: mmr-loading-out var(--mmr-fade) ease-in both;
+  pointer-events: none;
+}
+
+.mmr-loading--fullscreen {
+  background:
+    radial-gradient(circle at 50% 42%, var(--color-primary-glow), transparent 55%),
+    var(--color-background);
+}
+
+.mmr-loading--overlay {
+  --mmr-mascot: 72px;
+  background: color-mix(in srgb, var(--color-background) 70%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.mmr-loading__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-xl) var(--space-lg);
+  text-align: center;
+}
+
+/* ---- Mascot hop ---- */
+
+.mmr-loading__hopper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mmr-loading__mascot {
+  height: var(--mmr-mascot);
+  aspect-ratio: 420 / 520;
+  transform-origin: 50% 100%; /* squash on the ground */
+  will-change: transform;
+  animation: mmr-loading-hop var(--mmr-hop) infinite;
+}
+
+.mmr-loading__mascot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+
+.mmr-loading__shadow {
+  width: calc(var(--mmr-mascot) * 0.5);
+  height: 8px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: #000;
+  opacity: 0.5;
+  will-change: transform, opacity;
+  animation: mmr-loading-shadow var(--mmr-hop) infinite;
+}
+
+@keyframes mmr-loading-hop {
+  0% {
+    transform: translateY(0) scale(1.06, 0.92);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  15% {
+    transform: translateY(0) scale(1);
+    animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
+  }
+  50% {
+    transform: translateY(var(--mmr-hop-height)) scale(0.98, 1.03);
+    animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0);
+  }
+  88% {
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    transform: translateY(0) scale(1.06, 0.92);
+  }
+}
+
+@keyframes mmr-loading-shadow {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scaleX(1.05);
+  }
+  50% {
+    opacity: 0.25;
+    transform: scaleX(0.7);
+  }
+}
+
+/* ---- Route that draws itself ---- */
+
+.mmr-loading__route {
+  display: flex;
+  align-items: center;
+  width: 132px;
+}
+
+.mmr-loading__stop {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  will-change: transform, opacity;
+}
+
+.mmr-loading__stop--3 {
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--color-primary);
+  background: var(--color-background); /* destination: a ring */
+}
+
+.mmr-loading__road {
+  flex: 1;
+  height: 3px;
+  margin-inline: 4px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  transform-origin: 0 50%;
+  will-change: transform, opacity;
+}
+
+.mmr-loading__stop--1 {
+  animation: mmr-loading-stop1 var(--mmr-cycle) infinite;
+}
+.mmr-loading__road--1 {
+  animation: mmr-loading-road1 var(--mmr-cycle) infinite;
+}
+.mmr-loading__stop--2 {
+  animation: mmr-loading-stop2 var(--mmr-cycle) infinite;
+}
+.mmr-loading__road--2 {
+  animation: mmr-loading-road2 var(--mmr-cycle) infinite;
+}
+.mmr-loading__stop--3 {
+  animation: mmr-loading-stop3 var(--mmr-cycle) infinite;
+}
+
+/* Each stop: hidden, pop (overshoot), hold, fade with the rest at 88-100%. */
+@keyframes mmr-loading-stop1 {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+    animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  8%,
+  88% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes mmr-loading-stop2 {
+  0%,
+  33% {
+    opacity: 0;
+    transform: scale(0);
+    animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  41%,
+  88% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes mmr-loading-stop3 {
+  0%,
+  66% {
+    opacity: 0;
+    transform: scale(0);
+    animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  74%,
+  88% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes mmr-loading-road1 {
+  0%,
+  8% {
+    opacity: 1;
+    transform: scaleX(0);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  30%,
+  88% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+@keyframes mmr-loading-road2 {
+  0%,
+  41% {
+    opacity: 1;
+    transform: scaleX(0);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  63%,
+  88% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+/* ---- Rotating message (cross-fade: all lines share one grid cell) ---- */
+
+.mmr-loading__messages {
+  display: grid;
+  min-height: 1.5em;
+  max-width: 34ch;
+}
+
+.mmr-loading__message {
+  grid-area: 1 / 1;
+  margin: 0;
+  color: var(--color-muted-foreground);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 400ms ease,
+    transform 400ms var(--ease-out);
+}
+
+.mmr-loading__message[data-active="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes mmr-loading-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mmr-loading-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Reduced motion: no hopping or drawing. The full route shows and the mascot gently fades.
+   global.css cuts every animation to 0.01 ms in this mode; the fades below are kept on
+   purpose (more specific !important wins). */
+@media (prefers-reduced-motion: reduce) {
+  .mmr-loading,
+  .mmr-loading[data-state="closing"] {
+    animation-duration: var(--mmr-fade) !important;
+  }
+
+  .mmr-loading__mascot {
+    animation: mmr-loading-calm 1600ms ease-in-out infinite alternate;
+    animation-duration: 1600ms !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .mmr-loading__message {
+    transition-duration: 400ms !important;
+  }
+
+  .mmr-loading__shadow,
+  .mmr-loading__stop,
+  .mmr-loading__road {
+    animation: none;
+  }
+
+  .mmr-loading__message {
+    transform: none;
+  }
+
+  @keyframes mmr-loading-calm {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0.55;
+    }
+  }
+}

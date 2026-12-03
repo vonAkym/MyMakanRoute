@@ -238,6 +238,8 @@ Commit after web works, then after mobile works.
 | expo, @react-navigation/native | mobile | Easiest React Native start; standard navigation |
 | react-native-maps | mobile | Native map component that works in Expo Go |
 | react-native-gifted-charts (or victory-native) | mobile | Charts on phone; decide in Phase 2D |
+| expo-splash-screen | mobile | Keeps the native splash (mascot on #0b0b0b) up until fonts load, then hands over to the animated splash with no flash |
+| react-native-reanimated, react-native-worklets | mobile | Runs the splash and loading screen animations on the UI thread, so they stay smooth while the app loads |
 
 `@supabase/supabase-js` stays for Auth only; all data queries go through `pg` (Q1). No library is added without being listed here first.
 
