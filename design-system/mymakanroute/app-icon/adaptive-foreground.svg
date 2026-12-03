@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs><radialGradient id="glow" cx="50%" cy="42%" r="55%"><stop offset="0" stop-color="#e8873a" stop-opacity="0.30"/><stop offset="1" stop-color="#e8873a" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="512" cy="645.4" rx="70.2" ry="10.2" fill="#000" opacity="0.45"/>
+<g transform="translate(358.54 280.00) scale(0.7308)"><defs><linearGradient id="mmr-mascot-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6A660"/><stop offset="1" stop-color="#D9661C"/></linearGradient></defs>
+<ellipse cx="176" cy="484" rx="28" ry="15" fill="#3A2414"/><ellipse cx="244" cy="484" rx="28" ry="15" fill="#3A2414"/>
+<path d="M210 478 C160 410 80 340 80 220 A130 130 0 1 1 340 220 C340 340 260 410 210 478 Z" fill="url(#mmr-mascot-body)" stroke="#2A1A0E" stroke-width="8" stroke-linejoin="round"/>
+<path d="M210 70 C230 40 262 34 284 44 C266 64 240 76 210 70 Z" fill="#6FB7A6" stroke="#2A1A0E" stroke-width="6" stroke-linejoin="round"/>
+<path d="M210 70 L208 96" stroke="#2A1A0E" stroke-width="6" stroke-linecap="round"/>
+<circle cx="210" cy="215" r="96" fill="#FFF4E6" stroke="#2A1A0E" stroke-width="6"/>
+<path d="M160 172 Q174 162 188 170" fill="none" stroke="#2A1A0E" stroke-width="6" stroke-linecap="round"/>
+<path d="M232 170 Q246 162 260 172" fill="none" stroke="#2A1A0E" stroke-width="6" stroke-linecap="round"/>
+<ellipse cx="174" cy="205" rx="15" ry="21" fill="#2A1A0E"/><ellipse cx="246" cy="205" rx="15" ry="21" fill="#2A1A0E"/>
+<circle cx="180" cy="197" r="6" fill="#FFFFFF"/><circle cx="252" cy="197" r="6" fill="#FFFFFF"/>
+<ellipse cx="150" cy="242" rx="18" ry="10" fill="#F4917A" opacity="0.85"/><ellipse cx="270" cy="242" rx="18" ry="10" fill="#F4917A" opacity="0.85"/>
+<path d="M180 244 Q210 280 240 244 Z" fill="#7A2E16" stroke="#2A1A0E" stroke-width="6" stroke-linejoin="round"/>
+<path d="M196 262 Q210 272 224 262" fill="none" stroke="#F4917A" stroke-width="6" stroke-linecap="round"/>
+<path d="M92 280 Q60 270 46 236" fill="none" stroke="#2A1A0E" stroke-width="30" stroke-linecap="round"/>
+<path d="M92 280 Q60 270 46 236" fill="none" stroke="#E98A3E" stroke-width="18" stroke-linecap="round"/>
+<path d="M44 232 L36 150" stroke="#2A1A0E" stroke-width="14" stroke-linecap="round"/><path d="M44 232 L36 150" stroke="#DCD5CA" stroke-width="7" stroke-linecap="round"/>
+<ellipse cx="34" cy="130" rx="20" ry="27" fill="#E6E0D6" stroke="#2A1A0E" stroke-width="6"/>
+<circle cx="45" cy="236" r="17" fill="#F6A660" stroke="#2A1A0E" stroke-width="6"/>
+<path d="M328 280 Q360 270 374 236" fill="none" stroke="#2A1A0E" stroke-width="30" stroke-linecap="round"/>
+<path d="M328 280 Q360 270 374 236" fill="none" stroke="#E98A3E" stroke-width="18" stroke-linecap="round"/>
+<path d="M376 232 L384 156" stroke="#2A1A0E" stroke-width="14" stroke-linecap="round"/><path d="M376 232 L384 156" stroke="#DCD5CA" stroke-width="7" stroke-linecap="round"/>
+<path d="M366 154 Q385 168 404 154 L404 112 M385 160 L385 110 M366 154 L366 112" fill="none" stroke="#2A1A0E" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M366 154 Q385 168 404 154 L404 112 M385 160 L385 110 M366 154 L366 112" fill="none" stroke="#DCD5CA" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="375" cy="236" r="17" fill="#F6A660" stroke="#2A1A0E" stroke-width="6"/></g>
+<text x="512" y="715" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="76" letter-spacing="-1" fill="#ffffff">My<tspan fill="#e8873a">Makan</tspan>Route</text>
+</svg>
