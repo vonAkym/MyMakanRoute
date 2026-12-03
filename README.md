@@ -35,7 +35,7 @@ Filtering (halal, budget, cuisine, dietary needs, open now) is applied inside Fo
 ```
 backend/   Node.js + Express API (src/modules per module, db/ migrations and seeds, scripts/, tests/)
 web/       React web app (Vite): landing page, Discover, Trip, Trips, Analytics, Login/Register/Profile
-mobile/    React Native app (planned, folder is empty)
+mobile/    React Native app (Expo): same screens as web, demo mode on the phone (see mobile/README.md)
 data/      OpenStreetMap snapshots: osm-penang.json (places), road-graph-penang.json (roads)
 docs/      Plan, feasibility report, diagrams
 CLAUDE.md  Project rules for Claude Code and the helper agents
