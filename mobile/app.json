@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "MyMakanRoute",
+    "slug": "mymakanroute",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0b0b0b",
+    "splash": { "backgroundColor": "#0b0b0b" },
+    "ios": { "supportsTablet": false },
+    "android": { "edgeToEdgeEnabled": true }
+  }
+}
