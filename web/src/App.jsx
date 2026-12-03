@@ -16,6 +16,7 @@ const LoginPage = lazy(() => import("./pages/LoginPage"));
 const RegistrationPage = lazy(() => import("./pages/RegistrationPage"));
 const ProfilePreferencePage = lazy(() => import("./pages/ProfilePreferencePage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
+const ScreensDemoPage = lazy(() => import("./pages/ScreensDemoPage"));
 
 // Wraps a lazy page with a loading placeholder.
 function page(Component) {
@@ -49,6 +50,8 @@ export default function App() {
         <Route path="login" element={page(LoginPage)} />
         <Route path="register" element={page(RegistrationPage)} />
         <Route path="profile" element={page(ProfilePreferencePage)} />
+        {/* Demo only (not in the menus): splash and loading screen previews */}
+        <Route path="demo/screens" element={page(ScreensDemoPage)} />
         <Route path="*" element={page(NotFoundPage)} />
       </Route>
     </Routes>

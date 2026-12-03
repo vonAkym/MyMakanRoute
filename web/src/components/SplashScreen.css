@@ -1,0 +1,221 @@
+/* Splash screen timeline, matched to the reference video (measured frame by frame).
+   Total 6500 ms (SPLASH_CONFIG.durationMs in SplashScreen.jsx). Percent marks of 6500 ms:
+     0-13.85%       (0-900 ms)     empty dark screen, orange glow fades in
+     13.85-16.15%   (900-1050 ms)  mascot fades and grows in, centred (row shifted by --mmr-shift)
+     16.15-40%      (1050-2600 ms) mascot alone
+     40-46.15%      (2600-3000 ms) row slides left, wordmark slides out from behind the mascot
+     46.15-68.46%   (3000-4450 ms) hold: mascot + wordmark
+     68.46-71.54%   (4450-4650 ms) wordmark slides back behind the mascot
+     71.54-96.15%   (4650-6250 ms) mascot alone again
+     96.15-100%     (6250-6500 ms) mascot zooms towards the viewer; background fades from 96.92%
+   Only transform and opacity are animated. Colours and fonts come from tokens.css. */
+
+.mmr-splash {
+  --mmr-dur: 6500ms;
+  --mmr-shift: 0px; /* set by SplashScreen.jsx */
+  --mmr-mascot: clamp(80px, 22vw, 132px); /* mascot height */
+
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-splash);
+  display: grid;
+  place-items: center;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  overflow: hidden;
+  background: var(--color-background);
+  cursor: pointer;
+  animation: mmr-splash-bg var(--mmr-dur) linear both;
+}
+
+.mmr-splash__glow {
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(circle at 50% 50%, var(--color-primary-glow), transparent 42vmax);
+  animation: mmr-splash-glow var(--mmr-dur) var(--ease-out) both;
+  pointer-events: none;
+}
+
+.mmr-splash__stack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  padding-inline: var(--space-lg);
+  text-align: center;
+}
+
+.mmr-splash__row {
+  display: flex;
+  align-items: center;
+  gap: var(--mmr-gap);
+  will-change: transform;
+  animation: mmr-splash-row var(--mmr-dur) both; /* centres the mascot, then slides left */
+}
+
+.mmr-splash__mascot {
+  position: relative;
+  z-index: 1; /* the wordmark slides out from behind it */
+  flex-shrink: 0;
+  height: var(--mmr-mascot);
+  aspect-ratio: 420 / 520;
+  transform-origin: 50% 42%; /* the face: the zoom flies "through" it */
+  will-change: transform, opacity;
+  animation: mmr-splash-mascot var(--mmr-dur) both;
+}
+
+.mmr-splash__mascot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+
+.mmr-splash__word-clip {
+  overflow: hidden;
+  padding-block: 0.1em; /* keep descenders inside the clip */
+}
+
+.mmr-splash__word {
+  display: block;
+  color: var(--color-foreground);
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 6.4vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  white-space: nowrap;
+  will-change: transform, opacity;
+  animation: mmr-splash-word var(--mmr-dur) both;
+}
+
+.mmr-splash__accent {
+  color: var(--color-primary-text);
+}
+
+@keyframes mmr-splash-bg {
+  0%,
+  96.92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes mmr-splash-glow {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  13.85%,
+  96.15% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
+/* The row (mascot + wordmark clip) moves as one, so the wordmark always slides out from
+   right behind the mascot. Shifted right by --mmr-shift = the mascot alone is centred. */
+@keyframes mmr-splash-row {
+  0%,
+  40% {
+    transform: translateX(var(--mmr-shift));
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  46.15%,
+  68.46% {
+    transform: translateX(0);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  71.54%,
+  100% {
+    transform: translateX(var(--mmr-shift));
+  }
+}
+
+@keyframes mmr-splash-mascot {
+  0%,
+  13.85% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.6);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  16.15%,
+  96.15% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); /* slow start, then whoosh */
+  }
+  98.46% {
+    opacity: 1;
+    transform: translateY(0) scale(3);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0) scale(9);
+  }
+}
+
+@keyframes mmr-splash-word {
+  0%,
+  40% {
+    opacity: 0;
+    transform: translateX(-110%);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  46.15%,
+  68.46% {
+    opacity: 1;
+    transform: translateX(0);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  71.54%,
+  100% {
+    opacity: 0;
+    transform: translateX(-110%);
+  }
+}
+
+/* Reduced motion: no movement, the whole lock-up fades in and out (1200 ms). global.css
+   shortens every animation to 0.01 ms in this mode; these opacity-only fades are kept on
+   purpose (more specific !important wins), so the brand still shows calmly. */
+@media (prefers-reduced-motion: reduce) {
+  .mmr-splash {
+    --mmr-dur: 1200ms;
+  }
+
+  .mmr-splash,
+  .mmr-splash * {
+    animation-duration: var(--mmr-dur) !important;
+  }
+
+  .mmr-splash__row {
+    animation: none;
+  }
+
+  .mmr-splash__mascot,
+  .mmr-splash__word,
+  .mmr-splash__glow {
+    animation-name: mmr-splash-calm;
+    animation-timing-function: ease-in-out;
+  }
+
+  @keyframes mmr-splash-calm {
+    0% {
+      opacity: 0;
+    }
+    25%,
+    75% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+}

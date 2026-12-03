@@ -26,6 +26,7 @@ import LabelBadge from "../components/LabelBadge";
 import EmptyState from "../components/EmptyState";
 import ErrorState from "../components/ErrorState";
 import LoadingSkeleton from "../components/LoadingSkeleton";
+import LoadingScreen, { LOADING_MESSAGES } from "../components/LoadingScreen";
 import AlgorithmComparisonCard from "../components/AlgorithmComparisonCard";
 import SampleDataBanner from "../components/SampleDataBanner";
 import usePageTitle from "../hooks/usePageTitle";
@@ -394,6 +395,12 @@ export default function ItineraryPlannerPage() {
           {plan.status === "loading" && (
             <LoadingSkeleton count={2} height={120} label="Planning route" />
           )}
+          {/* Branded overlay while Dijkstra + ACO run (hidden if the answer comes back fast). */}
+          <LoadingScreen
+            visible={plan.status === "loading"}
+            variant="overlay"
+            message={LOADING_MESSAGES.route}
+          />
 
           {plan.status === "error" && (
             <ErrorState title="Could not plan the route" error={plan.error} onRetry={runPlanner}>
